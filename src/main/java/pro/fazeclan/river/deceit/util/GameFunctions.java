@@ -107,10 +107,7 @@ public class GameFunctions {
         );
 
         // consider svc
-        var svcPlugin = Jarona.getInstance().getVoicechatPlugin();
-        if (svcPlugin != null) {
-            svcPlugin.addSpectator(player);
-        }
+        Jarona.getInstance().getVoicechatAccess().addSpectator(player);
 
         Bukkit.getServer().getPluginManager().callEvent(new MurderPostEliminationEvent(player, corpse, revealed));
 

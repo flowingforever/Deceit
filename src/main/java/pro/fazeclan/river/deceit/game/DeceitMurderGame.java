@@ -266,7 +266,7 @@ public class DeceitMurderGame extends GameWithMap {
             winners.addAll(winningRoles);
         }
 
-        var svc = Jarona.getInstance().getVoicechatPlugin();
+        var svc = Jarona.getInstance().getVoicechatAccess();
 
         // end of game title builders
         var title = new StringBuilder();
@@ -307,9 +307,7 @@ public class DeceitMurderGame extends GameWithMap {
             player.setGlowing(false);
             GlowUtil.removeGlowOfPlayerToWorld(player.getWorld(), player);
 
-            if (svc != null) {
-                svc.removePlayer(player);
-            }
+            svc.removePlayer(player);
         }
 
         plugin.getServer().getPluginManager().callEvent(new MurderEndEvent(players, world, this));

@@ -62,7 +62,7 @@ public class AltruistRole extends AbstractInnocentRole {
                 }
                 revived.teleport(corpse);
                 revived.setGameMode(GameMode.ADVENTURE);
-                Jarona.getInstance().getVoicechatPlugin().removePlayer(revived);
+                Jarona.getInstance().getVoicechatAccess().removePlayer(revived);
                 corpse.remove();
                 player.sendMessage(mm.deserialize(
                         role.getPrefix() + " You sacrificed yourself to resurrect " + NicknameUtil.getNickname(revived) + "<reset>!"

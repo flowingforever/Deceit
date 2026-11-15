@@ -63,7 +63,7 @@ public class RevivalAbility extends Ability {
                 var selectedRole = roles.getFirst();
                 revived.teleport(corpse);
                 revived.setGameMode(GameMode.ADVENTURE);
-                Jarona.getInstance().getVoicechatPlugin().removePlayer(revived);
+                Jarona.getInstance().getVoicechatAccess().removePlayer(revived);
                 corpse.remove();
                 GameFunctions.assignRole(revived, selectedRole, values);
                 player.sendMessage(mm.deserialize(
