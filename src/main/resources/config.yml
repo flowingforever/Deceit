@@ -1,8 +1,0 @@
-faction:
-  traitor:
-    minimum: 1
-    percentage: 11.7
-  neutral:
-    minimum: 0
-    percentage: 10.0
-modifier-chance: 75.0

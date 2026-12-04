@@ -1,0 +1,12 @@
+{
+  "name": "<color:#7CC0CF>Ensconced Island</color>",
+  "id": "deceit:ensconced_island",
+  "credits": "<yellow>Made by <gradient:#5EBEFF:#FF00FF>DigbyMaximus</gradient></yellow>",
+  "spawn": {
+    "position": [145.5, 107.0, 78.5],
+    "rotation": [0.0, 90.0]
+  },
+  "initial_time": 4800,
+  "bell_handout_time": 2400,
+  "exploration_phase_time": 400
+}

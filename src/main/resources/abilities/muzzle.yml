@@ -1,5 +1,0 @@
-cooldown: 60 # seconds
-duration: 12 # seconds
-instant: false
-minimum-wait-time: 3
-maximum-wait-time: 10

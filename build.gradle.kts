@@ -1,56 +1,88 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    id("java-library")
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.21"
-    id("com.gradleup.shadow") version "9.5.1"
-    id("xyz.jpenilla.run-paper") version "3.0.2"
-    id("io.freefair.lombok") version "9.5.0"
+	id("net.fabricmc.fabric-loom")
+	`maven-publish`
+	id("org.jetbrains.kotlin.jvm") version "2.5.0"
+    id("net.casualchampionships.joystick") version "1.0.5"
 }
 
 repositories {
-    mavenCentral()
-    maven {
-        name = "CodeMC"
-        url = uri("https://repo.codemc.io/repository/maven-public")
-    }
-    maven { url = uri("https://maven.pvphub.me/tofaa") }
-    maven { url = uri("https://jitpack.io") }
-    maven { url = uri("https://maven.maxhenkel.de/repository/public") }
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
+	// for more information about repositories.
+    maven("https://maven.casualchampionships.net/snapshots/")
 }
 
 dependencies {
-    paperweight.paperDevBundle("26.2.build.+")
-    compileOnly("com.github.retrooper:packetevents-spigot:2.13.0")
-    compileOnly(files("../Jarona/build/libs/Jarona-" + providers.gradleProperty("jarona_version").get() + "-all.jar"))
-    compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.20")
-    compileOnly("com.github.Lodestones:Sign-API:1.0.0")
+	// To change the versions see the gradle.properties file
+	minecraft("com.mojang:minecraft:${providers.gradleProperty("minecraft_version").get()}")
+	implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+    implementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
+    include(implementation("xyz.nucleoid:server-translations-api:3.2.0+26.3")!!)
+}
+
+arcade {
+    version = providers.gradleProperty("arcade_version")
+    modules("minigames")
+}
+
+tasks.processResources {
+	val version = version
+	inputs.property("version", version)
+
+	filesMatching("fabric.mod.json") {
+		expand("version" to version)
+	}
+}
+
+tasks.withType<JavaCompile>().configureEach {
+	options.release = 25
+}
+
+kotlin {
+	compilerOptions {
+		jvmTarget = JvmTarget.JVM_25
+	}
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(25)
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
-tasks {
-    build {
-        dependsOn(shadowJar)
-    }
+tasks.jar {
+	val projectName = project.name
+	inputs.property("projectName", projectName)
 
-    runServer {
-        // Configure the Minecraft version for our task.
-        // This is the only required configuration besides applying the plugin.
-        // Your plugin's jar (or shadowJar if present) will be used automatically.
-        minecraftVersion("26.2")
-        jvmArgs("-Xms2G", "-Xmx2G", "-Dcom.mojang.eula.agree=true")
-        pluginJars(files("../Jarona/build/libs/Jarona-" + providers.gradleProperty("jarona_version").get() + "-all.jar"))
-        downloadPlugins {
-            modrinth("packetevents", "2.13.0+spigot")
-            modrinth("nbtapi", "2.15.7")
-        }
-    }
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}
 
-    processResources {
-        val props = mapOf("version" to version, "description" to project.description)
-        filesMatching("paper-plugin.yml") {
-            expand(props)
-        }
-    }
+// configure the maven publication
+publishing {
+	publications {
+		register<MavenPublication>("mavenJava") {
+			from(components["java"])
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
 }
