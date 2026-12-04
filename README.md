@@ -1,12 +1,11 @@
 # Deceit
 
-### Requires [Jarona](https://github.com/flowingforever/Jarona) (and its dependencies)
 ### Has optional [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) support!
 
 This is my take on a Murder Mystery concept with HEAVY inspiration from the DiamondFire plot: Murder Game, (/join nova) as well as Among Us mods you would commonly see.
 
 ## Config
-Most of the stuff you see here is configurable! You can take a look into the `Deceit` folder in your `plugins` folder to see what you can change.
+Most of the stuff you see here is configurable! You can take a look into the `deceit` folder in your `config` folder to see what you can change.
 
 ## Currency
 This game uses Bells as their currency. 1 bell is usually for the smaller stuff, but 2 bells may get you something better...
