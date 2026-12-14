@@ -1,6 +1,6 @@
 # Deceit
 
-### Has optional [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) support!
+### ~~Has optional [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) support!~~ not for now
 
 This is my take on a Murder Mystery concept with HEAVY inspiration from the DiamondFire plot: Murder Game, (/join nova) as well as Among Us mods you would commonly see.
 

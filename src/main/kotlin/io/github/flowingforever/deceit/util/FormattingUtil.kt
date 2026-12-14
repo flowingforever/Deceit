@@ -44,7 +44,7 @@ object FormattingUtil {
             val path = Deceit.container.findPath("data/${Deceit.MOD_ID}/lang/en_us.json").orElse(null)
             if (path != null && Files.exists(path)) {
                 val obj = JsonParser.parseString(Files.readString(path)).asJsonObject
-                for ((k, v) in obj.entrySet()) {
+                for ([k, v] in obj.entrySet()) {
                     if (v.isJsonPrimitive) {
                         result[k] = v.asString
                     }
