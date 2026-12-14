@@ -3,12 +3,13 @@ package io.github.flowingforever.deceit.minigame.decision
 import io.github.flowingforever.deceit.Deceit
 import io.github.flowingforever.deceit.minigame.DeceitMinigame
 import io.github.flowingforever.deceit.minigame.DeceitMinigameFactory
-import io.github.flowingforever.deceit.minigame.decision.command.DeceitDecisionCommand
+import io.github.flowingforever.deceit.minigame.decision.command.DeceitDecisionReadyCommand
+import io.github.flowingforever.deceit.minigame.decision.command.DeceitDecisionVoteCommand
 import io.github.flowingforever.deceit.minigame.decision.hud.DeceitDecisionCountdown
 import io.github.flowingforever.deceit.minigame.decision.vote.DeceitMapVote
 import io.github.flowingforever.deceit.module.DeceitModules
+import io.github.flowingforever.deceit.util.FormattingUtil
 import kotlinx.coroutines.awaitCancellation
-import net.casual.arcade.dimensions.level.CustomLevel
 import net.casual.arcade.dimensions.utils.impl.VoidChunkGenerator
 import net.casual.arcade.events.server.ServerTickEvent
 import net.casual.arcade.events.server.player.PlayerTickEvent
@@ -16,11 +17,7 @@ import net.casual.arcade.events.server.player.PlayerVoidDamageEvent
 import net.casual.arcade.events.utils.await
 import net.casual.arcade.minigame.Minigame
 import net.casual.arcade.minigame.annotation.Listener
-import net.casual.arcade.minigame.events.MinigameAddNewPlayerEvent
-import net.casual.arcade.minigame.events.MinigameAddPlayerEvent
-import net.casual.arcade.minigame.events.MinigameCloseEvent
-import net.casual.arcade.minigame.events.MinigameInitializeEvent
-import net.casual.arcade.minigame.events.MinigameRemovePlayerEvent
+import net.casual.arcade.minigame.events.*
 import net.casual.arcade.minigame.managers.MinigameLevelManager
 import net.casual.arcade.scheduler.GlobalTickedScheduler
 import net.casual.arcade.utils.TimeUtils.Seconds
@@ -29,15 +26,8 @@ import net.casual.arcade.utils.level.resetToDefault
 import net.casual.arcade.utils.level.set
 import net.casual.arcade.utils.math.location.Location
 import net.casual.arcade.utils.math.location.LocationWithLevel
-import net.casual.arcade.utils.math.location.asTeleportTransition
-import net.casual.arcade.utils.player.clearPlayerInventory
-import net.casual.arcade.utils.player.clearTitle
-import net.casual.arcade.utils.player.resetExperience
-import net.casual.arcade.utils.player.resetHealth
-import net.casual.arcade.utils.player.resetHunger
-import net.casual.arcade.utils.player.sendActionBarMessage
+import net.casual.arcade.utils.player.*
 import net.minecraft.core.BlockPos
-import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
@@ -124,11 +114,15 @@ class DeceitDecisionMinigame(
         deceit.players.transferTo(this)
     }
 
-    private fun createDeceit(random: Boolean = true): DeceitMinigame? {
+    private fun createDeceit(): DeceitMinigame? {
         if (this.players.onlinePlayerCount == 0) return null
 
-        val modules = if (random) DeceitModules.get(DeceitMinigameFactory.DEFAULT_MAP) ?: return null
-        else DeceitModules.get(votes.selected(this.level.random)!!) ?: return null
+        val votedId = this.votes.selected(this.level.random)
+        val mapId = votedId ?: DeceitModules.ids().let { ids ->
+            if (ids.isEmpty()) DeceitMinigameFactory.DEFAULT_MAP
+            else ids.elementAt(this.level.random.nextInt(ids.size))
+        }
+        val modules = DeceitModules.get(mapId) ?: DeceitModules.get(DeceitMinigameFactory.DEFAULT_MAP) ?: return null
 
         return DeceitMinigame(
             this.server,
@@ -149,7 +143,8 @@ class DeceitDecisionMinigame(
             )
         )
 
-        this.commands.register(DeceitDecisionCommand(this))
+        this.commands.register(DeceitDecisionVoteCommand(this))
+        this.commands.register(DeceitDecisionReadyCommand(this))
 
         this.settings.pauseOnServerStop = false
         this.settings.canPvp.set(false)
@@ -221,8 +216,7 @@ class DeceitDecisionMinigame(
         val ready = ready(player)
         val icon = if (ready) "✔" else "❌"
         val key = if (ready) "deceit.voting.ready" else "deceit.voting.not_ready"
-        val color = if (ready) 0x74ff5e else 0xff4b33
-        player.sendActionBarMessage(Component.translatable(key, Component.literal(icon)).withColor(color))
+        player.sendActionBarMessage(FormattingUtil.translate(key, FormattingUtil.unparsed("icon", icon)))
     }
 
     private fun initLevel() {

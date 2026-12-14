@@ -1,0 +1,8 @@
+﻿{
+  "cooldown": 60,
+  "radius": 5.0,
+  "damage": 20.0,
+  "minimum-damage": 5.0,
+  "velocity-multiplier": 0.5,
+  "delay": 5
+}

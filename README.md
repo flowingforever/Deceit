@@ -37,7 +37,7 @@ This game uses Bells as their currency. 1 bell is usually for the smaller stuff,
 - **Pyromaniac**: Obtains Magma Energy when spawning in. They may spread that energy to all players. Once everyone alive has that energy on them, the Pyromaniac may interact with players using the item to instantly kill them. They win by being the last standing.
 
 ## Modifiers
-### Yes, this game has a single modifier that may change how you play the game.
+**These consist of small changes that may break up the usual gameplay loop.**
 - **Lovers**: Two players (Innocent-Innocent, Innocent-Traitor, Innocent-Neutral, Traitor-Neutral, or Neutral-Neutral pairs) are assigned as Lovers! They can win if they are the last two standing, but one (or both, if both are in the same faction) may still win with their faction. The challenge is if one dies (or disconnects), both die.
 
 ## Plans

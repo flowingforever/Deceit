@@ -25,6 +25,7 @@ dependencies {
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
     implementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
     include(implementation("xyz.nucleoid:server-translations-api:3.2.0+26.3")!!)
+    include(implementation("net.kyori:adventure-platform-fabric:7.2.0")!!)
 }
 
 arcade {

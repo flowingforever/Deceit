@@ -1,10 +1,10 @@
 package io.github.flowingforever.deceit.minigame.decision.hud
 
 import io.github.flowingforever.deceit.minigame.decision.DeceitDecisionMinigame
+import io.github.flowingforever.deceit.util.FormattingUtil
 import net.casual.arcade.utils.time.MinecraftTimeDuration
 import net.casual.arcade.virtual.visuals.bossbar.VirtualBossbar
 import net.casual.arcade.virtual.visuals.transition.Transition
-import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 
 class DeceitDecisionCountdown(private val voting: DeceitDecisionMinigame): Transition {
@@ -22,7 +22,7 @@ class DeceitDecisionCountdown(private val voting: DeceitDecisionMinigame): Trans
         remaining: MinecraftTimeDuration
     ) {
         this.bossbar.title.set(
-            Component.translatable("deceit.voting.starting", Component.literal((total - current).toString())).withColor(0xff4b33)
+            FormattingUtil.translate("deceit.voting.starting", FormattingUtil.unparsed("seconds", total - current))
         )
     }
 

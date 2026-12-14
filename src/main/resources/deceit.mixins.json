@@ -3,7 +3,13 @@
 	"package": "io.github.flowingforever.deceit.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"DisplayAccessor",
+		"InteractionAccessor",
+		"ItemDisplayAccessor",
+		"MannequinAccessor",
+		"PlayerInfoUpdatePacketAccessor",
+		"SulfurCubeMixin",
+		"TextDisplayAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -1,0 +1,7 @@
+﻿{
+  "cooldown": 60,
+  "duration": 12,
+  "instant": false,
+  "minimum-wait-time": 3,
+  "maximum-wait-time": 10
+}

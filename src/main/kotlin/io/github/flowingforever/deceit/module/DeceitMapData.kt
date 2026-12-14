@@ -9,7 +9,6 @@ import net.casual.arcade.minigame.data.MinigameDataType
 import net.casual.arcade.utils.file.ReadableArchive
 import net.casual.arcade.utils.file.ReadableArchive.Companion.parseJson
 import net.casual.arcade.utils.math.location.Location
-import net.casual.arcade.utils.math.location.providers.LocationProvider
 import net.minecraft.resources.Identifier
 import net.minecraft.server.MinecraftServer
 
@@ -20,12 +19,13 @@ class DeceitMapData(
     val spawn: Location = Location.DEFAULT,
     val initialTime: Int = 4800,
     val bellHandoutTime: Int = initialTime / 2,
-    val explorationPhaseTime: Int = 400
-): MinigameData {
+    val explorationPhaseTime: Int = 400,
+    val addedTime: Int = 400
+) : MinigameData {
 
     override fun type(): MinigameDataType<*> = type
 
-    companion object: MinigameDataProvider<DeceitMapData> {
+    companion object : MinigameDataProvider<DeceitMapData> {
         private const val DATA_FILE = "deceit_map_data.json"
 
         val DEFAULT = DeceitMapData()
@@ -40,7 +40,8 @@ class DeceitMapData(
                 Location.CODEC.optionalFieldOf("spawn", Location.DEFAULT).forGetter(DeceitMapData::spawn),
                 Codec.INT.optionalFieldOf("initial_time", 4800).forGetter(DeceitMapData::initialTime),
                 Codec.INT.optionalFieldOf("bell_handout_time", 2400).forGetter(DeceitMapData::bellHandoutTime),
-                Codec.INT.optionalFieldOf("exploration_phase_time", 400).forGetter(DeceitMapData::explorationPhaseTime)
+                Codec.INT.optionalFieldOf("exploration_phase_time", 400).forGetter(DeceitMapData::explorationPhaseTime),
+                Codec.INT.optionalFieldOf("added_time", 400).forGetter(DeceitMapData::addedTime)
             ).apply(instance, ::DeceitMapData)
         }
 
@@ -48,5 +49,4 @@ class DeceitMapData(
             return archive.parseJson(DATA_FILE, this.codec, server).getOrThrow()
         }
     }
-
 }

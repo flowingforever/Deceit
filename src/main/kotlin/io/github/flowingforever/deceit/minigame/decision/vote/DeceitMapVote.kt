@@ -4,7 +4,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.RandomSource
-import java.util.UUID
+import java.util.*
 
 class DeceitMapVote {
 
@@ -23,7 +23,7 @@ class DeceitMapVote {
     fun votes(): Map<Identifier, Int> {
         val votes = linkedMapOf<Identifier, Int>()
         for (vote in this.votes.values) {
-            votes.computeIfPresent(vote) { _, count -> count + 1 }
+            votes.merge(vote, 1, Int::plus)
         }
         return votes
     }
